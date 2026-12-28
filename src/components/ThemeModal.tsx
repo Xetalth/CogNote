@@ -27,7 +27,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-dialog theme-dialog">
+      <div className="modal-dialog theme-dialog" onClick={(e) => e.stopPropagation()}>
         <h4>Tema Ayarları</h4>
         
         {/* Hazır Palet Seçimi */}

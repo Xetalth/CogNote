@@ -1,25 +1,28 @@
 import { Note } from "../types/note";
+import { formatDateTime, parseLocal } from "./dateUtils";
 
-export async function copyAllNotes(notes:Note[]): Promise<boolean> {
-  if (notes.length === 0) return false;
+export async function copyAllNotes(notes: Note[]): Promise<boolean> {
+  const filled = notes.filter((n) => n.text.trim() !== "");
+  if (filled.length === 0) return false;
 
   const categoryTitles = {
-    text: "---Notlar---",
-    question: "---Sorular---",
-    reminder: "---Hatırlatıcılar",
+    text: "--- Notlar ---",
+    question: "--- Sorular ---",
+    reminder: "--- Hatırlatıcılar ---",
   };
 
   let formattedText = "";
 
   (["text", "question", "reminder"] as const).forEach((type) => {
-    const group = notes.filter((n) => n.type === type && n.text.trim() !== "");
+    const group = filled.filter((n) => n.type === type);
     if (group.length > 0) {
       formattedText += `${categoryTitles[type]}\n`;
       group.forEach((item, i) => {
-        formattedText += `${i+1}. ${item.text}\n`;
-        if (item.aiResponse) {
-          formattedText += ` Cevap: ${item.aiResponse}\n`;
-        }
+        formattedText += `${i + 1}. ${item.text}\n`;
+        const when = parseLocal(item.eventDate);
+        if (when) formattedText += `   Alarm: ${formatDateTime(when)}\n`;
+        if (item.aiResponse) formattedText += `   Cevap: ${item.aiResponse}\n`;
+        if (item.aiDetail) formattedText += `   Detay: ${item.aiDetail}\n`;
       });
       formattedText += "\n";
     }
@@ -28,7 +31,7 @@ export async function copyAllNotes(notes:Note[]): Promise<boolean> {
     await navigator.clipboard.writeText(formattedText.trim());
     return true;
   } catch (error) {
-    console.error("Panoya kopyalama hatası;", error);
+    console.error("Panoya kopyalama hatası:", error);
     return false;
   }
 }
@@ -44,7 +47,12 @@ export function sortNotesByDate(notes: Note[], order: "asc" | "desc"): Note[] {
 export function resetAiAnswers(notes: Note[]): Note[] {
   return notes.map((note) => {
     if (note.type === "question") {
-      const { aiResponse, isAiLoading, ...rest } = note;
+      const { aiResponse, aiDetail, isAiLoading, isDetailLoading, aiError, ...rest } = note;
+      void aiResponse;
+      void aiDetail;
+      void isAiLoading;
+      void isDetailLoading;
+      void aiError;
       return rest;
     }
     return note;

@@ -1,4 +1,6 @@
+import logoUrl from "../assets/logo.png";
 import React from "react";
+import { APP_VERSION } from "../appInfo";
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -15,7 +17,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         style={{ maxWidth: "400px", textAlign: "center" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div style={{ fontSize: "36px", marginBottom: "8px" }}>🧠</div>
+        <img src={logoUrl} alt="CogNote" style={{ width: 64, height: 64, marginBottom: 8 }} />
         <h2 style={{ margin: "0 0 4px 0", fontSize: "20px", fontWeight: 700, color: "var(--text-main)" }}>
           CogNote
         </h2>
@@ -31,7 +33,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
             letterSpacing: "0.5px",
           }}
         >
-          v1.0.0
+          v{APP_VERSION}
         </span>
 
         <p
@@ -59,7 +61,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           }}
         >
           <div><strong style={{ color: "var(--text-main)" }}>Mimari:</strong> Local-First + LLM Agent</div>
-          <div><strong style={{ color: "var(--text-main)" }}>AI Motoru:</strong> Google Gemini API</div>
+          <div><strong style={{ color: "var(--text-main)" }}>AI Motoru:</strong> Groq API (GPT-OSS)</div>
           <div><strong style={{ color: "var(--text-main)" }}>Model:</strong> Human-in-the-Loop (HITL)</div>
         </div>
 
