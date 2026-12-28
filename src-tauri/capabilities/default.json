@@ -8,19 +8,41 @@
   "permissions": [
     "core:default",
     "core:window:allow-close",
+    "core:window:allow-request-user-attention",
+    "core:window:allow-set-always-on-top",
+    "core:window:allow-set-focus",
+    "core:window:allow-unminimize",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-destroy",
+    "global-shortcut:allow-register",
+    "global-shortcut:allow-unregister",
+    "global-shortcut:allow-is-registered",
     "opener:default",
     "fs:default",
     {
       "identifier": "fs:allow-write-text-file",
-      "allow": [{ "path": "$TEMP/*" }]
+      "allow": [
+        {
+          "path": "$TEMP/*"
+        }
+      ]
     },
     {
       "identifier": "fs:allow-read-text-file",
-      "allow": [{ "path": "$TEMP/*" }]
+      "allow": [
+        {
+          "path": "$TEMP/*"
+        }
+      ]
     },
     {
       "identifier": "opener:allow-open-path",
-      "allow": [{ "path": "$TEMP/*" }]
+      "allow": [
+        {
+          "path": "$TEMP/*"
+        }
+      ]
     },
     "fs:allow-app-write",
     "fs:allow-app-read",

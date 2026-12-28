@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Değerlendirme betiği için yerel Groq anahtarı
+eval/groq-key.txt
+.env
+.env.local
